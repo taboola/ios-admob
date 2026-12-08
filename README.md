@@ -27,14 +27,6 @@ Add `-ObjC` to the app target's **Other Linker Flags**, as Google's Swift packag
 finds the adapter by class name only, so without the flag the linker drops
 `GADMediationAdapterTaboola` and the Custom Event fails to load.
 
-### CocoaPods
-
-```ruby
-pod 'TaboolaSDK'
-pod 'Google-Mobile-Ads-SDK'
-pod 'TaboolaSDK-AdMob'
-```
-
 ### Start AdMob
 
 ```objc
