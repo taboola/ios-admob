@@ -17,6 +17,17 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+@interface TBLAdMobConfig ()
+
+@property (nonatomic, copy, readwrite) NSString *publisherId;
+@property (nonatomic, copy, readwrite) NSString *placementName;
+@property (nonatomic, copy, readwrite) NSString *pageUrl;
+@property (nonatomic, copy, readwrite) NSString *pageType;
+@property (nonatomic, copy, readwrite) NSString *mode;
+@property (nonatomic, copy, readwrite, nullable) NSString *customSegment;
+
+@end
+
 @implementation TBLAdMobConfig
 
 + (instancetype)configFromCredentials:(GADMediationCredentials *)credentials {
@@ -25,15 +36,15 @@ NS_ASSUME_NONNULL_BEGIN
     NSDictionary *dictionary = [self jsonObjectFromString:parameter] ?: @{};
 
     TBLAdMobConfig *config = [[TBLAdMobConfig alloc] init];
-    config->_publisherId = [self stringFromDictionary:dictionary key:kTBLAdMobKeyPublisherId] ?: @"";
-    config->_placementName =
+    config.publisherId = [self stringFromDictionary:dictionary key:kTBLAdMobKeyPublisherId] ?: @"";
+    config.placementName =
         [self stringFromDictionary:dictionary key:kTBLAdMobKeyPlacementName] ?: @"";
-    config->_pageUrl = [self stringFromDictionary:dictionary key:kTBLAdMobKeyPageUrl] ?: @"";
-    config->_pageType = [self stringFromDictionary:dictionary key:kTBLAdMobKeyPageType] ?: @"";
-    config->_mode = [self stringFromDictionary:dictionary key:kTBLAdMobKeyMode] ?: @"";
+    config.pageUrl = [self stringFromDictionary:dictionary key:kTBLAdMobKeyPageUrl] ?: @"";
+    config.pageType = [self stringFromDictionary:dictionary key:kTBLAdMobKeyPageType] ?: @"";
+    config.mode = [self stringFromDictionary:dictionary key:kTBLAdMobKeyMode] ?: @"";
 
     NSString *segment = [self stringFromDictionary:dictionary key:kTBLAdMobKeyCustomSegment];
-    config->_customSegment = segment.length ? segment : nil;
+    config.customSegment = segment.length ? segment : nil;
 
     return config;
 }

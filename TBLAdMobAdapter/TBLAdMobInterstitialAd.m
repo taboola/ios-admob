@@ -80,7 +80,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)startLoadWithConfig:(TBLAdMobConfig *)config {
     @try {
-        [TBLAdMobInterstitialSlot replaceWithAd:self];
         self.page = [[TBLClassicPage alloc] initWithPageType:config.pageType
                                                      pageUrl:config.pageUrl
                                                     delegate:self
@@ -96,18 +95,14 @@ NS_ASSUME_NONNULL_BEGIN
     }
 }
 
+/// Only a loaded ad holds the slot, so the replaced one has already reported its load.
 - (void)didGetReplaced {
     // One on screen stays until it's dismissed
     if (self.isOnScreen) {
         return;
     }
-    if (self.didReportLoadResult) {
-        // AdMob has no event for an invalidated ad; a later present fails as not ready
-        self.isAdReady = NO;
-    } else {
-        [self failLoadWithError:
-                  [TBLAdMobError taboolaSdkErrorWithMessage:kTBLAdMobMessageInterstitialReplaced]];
-    }
+    // AdMob has no event for an invalidated ad; a later present fails as not ready
+    self.isAdReady = NO;
     [self releasePage];
 }
 
@@ -151,6 +146,8 @@ NS_ASSUME_NONNULL_BEGIN
     }
     self.didReportLoadResult = YES;
     self.isAdReady = YES;
+    // Claimed on fill, so a newer load with no fill leaves the earlier ad ready
+    [TBLAdMobInterstitialSlot replaceWithAd:self];
     [self settleLoadWithAd:self error:nil];
 }
 
@@ -172,26 +169,26 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void)interstitialWillPresent {
-    [[self eventDelegateForEvent:@"will present"] willPresentFullScreenView];
+    [[self eventDelegateForEvent:kTBLAdMobEventWillPresent] willPresentFullScreenView];
 }
 
 - (void)interstitialDidPresent {
     self.showRequested = NO;
     self.presented = YES;
-    [[self eventDelegateForEvent:@"impression"] reportImpression];
+    [[self eventDelegateForEvent:kTBLAdMobEventImpression] reportImpression];
 }
 
 - (void)interstitialDidReceiveTapEvent {
-    [[self eventDelegateForEvent:@"click"] reportClick];
+    [[self eventDelegateForEvent:kTBLAdMobEventClick] reportClick];
 }
 
 - (void)interstitialWillDismiss {
-    [[self eventDelegateForEvent:@"will dismiss"] willDismissFullScreenView];
+    [[self eventDelegateForEvent:kTBLAdMobEventWillDismiss] willDismissFullScreenView];
 }
 
 - (void)interstitialDidDismiss {
     self.presented = NO;
-    [[self eventDelegateForEvent:@"dismiss"] didDismissFullScreenView];
+    [[self eventDelegateForEvent:kTBLAdMobEventDismiss] didDismissFullScreenView];
     // Posted so the interstitial controller finishes its own teardown first
     __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
@@ -233,7 +230,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)failShowWithError:(NSError *)error {
     self.isAdReady = NO;
-    [[self eventDelegateForEvent:@"present failure"] didFailToPresentWithError:error];
+    [[self eventDelegateForEvent:kTBLAdMobEventPresentFailure] didFailToPresentWithError:error];
 }
 
 /// Nil, with a warning, before the load succeeded: there is no AdMob ad to report to yet.

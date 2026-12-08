@@ -31,7 +31,6 @@ extern NSString *const kTBLAdMobMessageInvalidParams;
 extern NSString *const kTBLAdMobMessageSdkUnavailable;
 extern NSString *const kTBLAdMobMessageMissingPublisherId;
 extern NSString *const kTBLAdMobMessageNoAdReady;
-extern NSString *const kTBLAdMobMessageInterstitialReplaced;
 extern NSString *const kTBLAdMobMessageNoInterstitialToShow;
 extern NSString *const kTBLAdMobMessageUnsupportedSize;
 

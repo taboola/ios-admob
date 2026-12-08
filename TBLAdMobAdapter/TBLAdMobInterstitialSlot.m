@@ -11,7 +11,9 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-static TBLAdMobInterstitialAd *_Nullable currentAd;
+// Weak: every phase of an ad already has an owner (the adapter's in-flight set while it loads,
+// AdMob once it loaded, adsOnScreen while it's shown), so an ad the app drops is freed at once.
+static __weak TBLAdMobInterstitialAd *_Nullable currentAd;
 
 @implementation TBLAdMobInterstitialSlot
 

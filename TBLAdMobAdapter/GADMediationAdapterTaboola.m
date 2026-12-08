@@ -98,9 +98,8 @@ NS_ASSUME_NONNULL_BEGIN
             (GADMediationInterstitialAdConfiguration *)adConfiguration
                          completionHandler:
                              (GADMediationInterstitialLoadCompletionHandler)completionHandler {
-    TBLAdMobInterstitialAd *ad =
-        [[TBLAdMobInterstitialAd alloc] initWithAdConfiguration:adConfiguration
-                                              completionHandler:completionHandler];
+    TBLAdMobInterstitialAd *ad = [[TBLAdMobInterstitialAd alloc] initWithAdConfiguration:adConfiguration
+                                                                       completionHandler:completionHandler];
     [self startLoadingAd:ad];
 }
 

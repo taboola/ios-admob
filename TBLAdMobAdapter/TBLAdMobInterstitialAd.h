@@ -22,7 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (instancetype)init NS_UNAVAILABLE;
 
-/// Called by `TBLAdMobInterstitialSlot` when a newer interstitial load takes the slot.
+/// Called by `TBLAdMobInterstitialSlot` when a newer interstitial loads and takes the slot.
 - (void)didGetReplaced;
 
 @end

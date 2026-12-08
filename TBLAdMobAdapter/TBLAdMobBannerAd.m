@@ -162,7 +162,7 @@ static const CGFloat kTBLAdMobMaxSlotHeight = 90;
                  clickUrl:(NSString *)clickUrl
                 isOrganic:(BOOL)organic
                customData:(NSDictionary *)customData {
-    [[self eventDelegateForEvent:@"click"] reportClick];
+    [[self eventDelegateForEvent:kTBLAdMobEventClick] reportClick];
     return YES;  // Taboola keeps ownership of the click-through
 }
 
@@ -181,7 +181,7 @@ static const CGFloat kTBLAdMobMaxSlotHeight = 90;
         return;
     }
     self.didReportImpression = YES;
-    [[self eventDelegateForEvent:@"impression"] reportImpression];
+    [[self eventDelegateForEvent:kTBLAdMobEventImpression] reportImpression];
 }
 
 #pragma mark - Load result

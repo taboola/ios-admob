@@ -24,4 +24,11 @@ NSString *const kTBLAdMobKeyPageType = @"page_type";
 NSString *const kTBLAdMobKeyMode = @"mode";
 NSString *const kTBLAdMobKeyCustomSegment = @"custom_segment";
 
+NSString *const kTBLAdMobEventImpression = @"impression";
+NSString *const kTBLAdMobEventClick = @"click";
+NSString *const kTBLAdMobEventWillPresent = @"will present";
+NSString *const kTBLAdMobEventWillDismiss = @"will dismiss";
+NSString *const kTBLAdMobEventDismiss = @"dismiss";
+NSString *const kTBLAdMobEventPresentFailure = @"present failure";
+
 NS_ASSUME_NONNULL_END

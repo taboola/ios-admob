@@ -33,4 +33,13 @@ extern NSString *const kTBLAdMobKeyPageType;
 extern NSString *const kTBLAdMobKeyMode;
 extern NSString *const kTBLAdMobKeyCustomSegment;
 
+#pragma mark - Ad events, named in the warning logged when one arrives before the ad loaded
+
+extern NSString *const kTBLAdMobEventImpression;
+extern NSString *const kTBLAdMobEventClick;
+extern NSString *const kTBLAdMobEventWillPresent;
+extern NSString *const kTBLAdMobEventWillDismiss;
+extern NSString *const kTBLAdMobEventDismiss;
+extern NSString *const kTBLAdMobEventPresentFailure;
+
 NS_ASSUME_NONNULL_END
